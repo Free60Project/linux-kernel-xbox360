@@ -1,5 +1,5 @@
 diff --git a/arch/powerpc/Kconfig.debug b/arch/powerpc/Kconfig.debug
-index e8718bc13eeb..6aa92ba2e3c1 100644
+index e8718bc13eeb1..6aa92ba2e3c13 100644
 --- a/arch/powerpc/Kconfig.debug
 +++ b/arch/powerpc/Kconfig.debug
 @@ -253,6 +253,14 @@ config PPC_EARLY_DEBUG_PS3GELIC
@@ -18,7 +18,7 @@ index e8718bc13eeb..6aa92ba2e3c1 100644
  	bool "OPAL raw console"
  	depends on HVC_OPAL
 diff --git a/arch/powerpc/boot/.gitignore b/arch/powerpc/boot/.gitignore
-index 5a867f23fe7f..27bedf3de520 100644
+index 5a867f23fe7f7..27bedf3de520c 100644
 --- a/arch/powerpc/boot/.gitignore
 +++ b/arch/powerpc/boot/.gitignore
 @@ -33,6 +33,7 @@ zImage.*lds
@@ -30,7 +30,7 @@ index 5a867f23fe7f..27bedf3de520 100644
  zlib.h
  zutil.h
 diff --git a/arch/powerpc/boot/Makefile b/arch/powerpc/boot/Makefile
-index 7ee0fa2d3371..d2cfc42f2f07 100644
+index 7ee0fa2d3371e..d2cfc42f2f070 100644
 --- a/arch/powerpc/boot/Makefile
 +++ b/arch/powerpc/boot/Makefile
 @@ -277,6 +277,7 @@ quiet_cmd_wrap	= WRAP    $@
@@ -55,7 +55,7 @@ index 7ee0fa2d3371..d2cfc42f2f07 100644
  
 diff --git a/arch/powerpc/boot/dts/xenon.dts b/arch/powerpc/boot/dts/xenon.dts
 new file mode 100644
-index 000000000000..e7bd5ecc66d0
+index 0000000000000..e7bd5ecc66d0c
 --- /dev/null
 +++ b/arch/powerpc/boot/dts/xenon.dts
 @@ -0,0 +1,131 @@
@@ -193,7 +193,7 @@ index 000000000000..e7bd5ecc66d0
 \ No newline at end of file
 diff --git a/arch/powerpc/configs/xenon_defconfig b/arch/powerpc/configs/xenon_defconfig
 new file mode 100644
-index 000000000000..21f2cf54ff7d
+index 0000000000000..21f2cf54ff7da
 --- /dev/null
 +++ b/arch/powerpc/configs/xenon_defconfig
 @@ -0,0 +1,289 @@
@@ -487,7 +487,7 @@ index 000000000000..21f2cf54ff7d
 +CONFIG_PPC_EARLY_DEBUG=y
 +# CONFIG_RUNTIME_TESTING_MENU is not set
 diff --git a/arch/powerpc/include/asm/cacheflush.h b/arch/powerpc/include/asm/cacheflush.h
-index 1fea42928f64..7f90f8f6ed43 100644
+index 1fea42928f641..7f90f8f6ed435 100644
 --- a/arch/powerpc/include/asm/cacheflush.h
 +++ b/arch/powerpc/include/asm/cacheflush.h
 @@ -107,6 +107,7 @@ static inline void clean_dcache_range(unsigned long start, unsigned long stop)
@@ -515,7 +515,7 @@ index 1fea42928f64..7f90f8f6ed43 100644
  #ifdef CONFIG_44x
  static inline void flush_instruction_cache(void)
 diff --git a/arch/powerpc/include/asm/cputable.h b/arch/powerpc/include/asm/cputable.h
-index ec16c12296da..883748fa535b 100644
+index ec16c12296da8..883748fa535b0 100644
 --- a/arch/powerpc/include/asm/cputable.h
 +++ b/arch/powerpc/include/asm/cputable.h
 @@ -462,6 +462,10 @@ static inline void cpu_feature_keys_init(void) { }
@@ -540,7 +540,7 @@ index ec16c12296da..883748fa535b 100644
  	    0,
  };
 diff --git a/arch/powerpc/include/asm/mmu.h b/arch/powerpc/include/asm/mmu.h
-index 5f9c5d436e17..514f98c23cc3 100644
+index 5f9c5d436e171..514f98c23cc31 100644
 --- a/arch/powerpc/include/asm/mmu.h
 +++ b/arch/powerpc/include/asm/mmu.h
 @@ -135,6 +135,8 @@
@@ -553,7 +553,7 @@ index 5f9c5d436e17..514f98c23cc3 100644
  				MMU_FTR_CI_LARGE_PAGE | MMU_FTR_NO_SLBIE_B
  #ifndef __ASSEMBLER__
 diff --git a/arch/powerpc/include/asm/udbg.h b/arch/powerpc/include/asm/udbg.h
-index a8681b12864f..a7b4ab55a620 100644
+index a8681b12864fd..a7b4ab55a6209 100644
 --- a/arch/powerpc/include/asm/udbg.h
 +++ b/arch/powerpc/include/asm/udbg.h
 @@ -48,6 +48,7 @@ void __init udbg_init_usbgecko(void);
@@ -565,7 +565,7 @@ index a8681b12864f..a7b4ab55a620 100644
  void __init udbg_init_debug_opal_hvsi(void);
  void __init udbg_init_debug_16550(void);
 diff --git a/arch/powerpc/kernel/cpu_specs_book3s_64.h b/arch/powerpc/kernel/cpu_specs_book3s_64.h
-index 98d4274a1b6b..b9a07975c433 100644
+index 98d4274a1b6bf..b9a07975c4339 100644
 --- a/arch/powerpc/kernel/cpu_specs_book3s_64.h
 +++ b/arch/powerpc/kernel/cpu_specs_book3s_64.h
 @@ -499,6 +499,17 @@ static struct cpu_spec cpu_specs[] __initdata = {
@@ -587,7 +587,7 @@ index 98d4274a1b6b..b9a07975c433 100644
  		.pvr_mask		= 0x7fff0000,
  		.pvr_value		= 0x00900000,
 diff --git a/arch/powerpc/kernel/misc_64.S b/arch/powerpc/kernel/misc_64.S
-index a997c7f43dc0..7303ae36aaa2 100644
+index a997c7f43dc01..7303ae36aaa24 100644
 --- a/arch/powerpc/kernel/misc_64.S
 +++ b/arch/powerpc/kernel/misc_64.S
 @@ -74,7 +74,7 @@ _GLOBAL(rmci_off)
@@ -600,7 +600,7 @@ index a997c7f43dc0..7303ae36aaa2 100644
  /*
   * Do an IO access in real mode
 diff --git a/arch/powerpc/kernel/prom.c b/arch/powerpc/kernel/prom.c
-index 9ed9dde7d231..258ecb60ff37 100644
+index 9ed9dde7d2315..258ecb60ff377 100644
 --- a/arch/powerpc/kernel/prom.c
 +++ b/arch/powerpc/kernel/prom.c
 @@ -352,6 +352,7 @@ static int __init early_init_dt_scan_cpus(unsigned long node,
@@ -612,7 +612,7 @@ index 9ed9dde7d231..258ecb60ff37 100644
  	/*
  	 * Now see if any of these threads match our boot cpu.
 diff --git a/arch/powerpc/kernel/udbg.c b/arch/powerpc/kernel/udbg.c
-index 862b22b2b616..abb30448cf7b 100644
+index 862b22b2b616d..abb30448cf7b4 100644
 --- a/arch/powerpc/kernel/udbg.c
 +++ b/arch/powerpc/kernel/udbg.c
 @@ -58,6 +58,8 @@ void __init udbg_early_init(void)
@@ -625,7 +625,7 @@ index 862b22b2b616..abb30448cf7b 100644
  	udbg_init_debug_16550();
  #endif
 diff --git a/arch/powerpc/platforms/Kconfig b/arch/powerpc/platforms/Kconfig
-index c4e61843d9d9..8b835be5d841 100644
+index c4e61843d9d99..8b835be5d8412 100644
 --- a/arch/powerpc/platforms/Kconfig
 +++ b/arch/powerpc/platforms/Kconfig
 @@ -20,6 +20,7 @@ source "arch/powerpc/platforms/44x/Kconfig"
@@ -637,7 +637,7 @@ index c4e61843d9d9..8b835be5d841 100644
  config KVM_GUEST
  	bool "KVM Guest support"
 diff --git a/arch/powerpc/platforms/Kconfig.cputype b/arch/powerpc/platforms/Kconfig.cputype
-index bac02c83bb3e..999e8a2f05fd 100644
+index bac02c83bb3e4..999e8a2f05fda 100644
 --- a/arch/powerpc/platforms/Kconfig.cputype
 +++ b/arch/powerpc/platforms/Kconfig.cputype
 @@ -575,8 +575,8 @@ config NR_CPUS
@@ -652,7 +652,7 @@ index bac02c83bb3e..999e8a2f05fd 100644
  	select ARCH_HAS_SYNC_DMA_FOR_DEVICE
  	select ARCH_HAS_SYNC_DMA_FOR_CPU
 diff --git a/arch/powerpc/platforms/Makefile b/arch/powerpc/platforms/Makefile
-index 3cee4a842736..b75d44e1c7ec 100644
+index 3cee4a842736d..b75d44e1c7ec6 100644
 --- a/arch/powerpc/platforms/Makefile
 +++ b/arch/powerpc/platforms/Makefile
 @@ -17,6 +17,7 @@ obj-$(CONFIG_PPC_PSERIES)	+= pseries/
@@ -665,7 +665,7 @@ index 3cee4a842736..b75d44e1c7ec 100644
  obj-$(CONFIG_PPC_BOOK3S)	+= book3s/
 diff --git a/arch/powerpc/platforms/xenon/Kconfig b/arch/powerpc/platforms/xenon/Kconfig
 new file mode 100644
-index 000000000000..cc67e77c2329
+index 0000000000000..cc67e77c2329e
 --- /dev/null
 +++ b/arch/powerpc/platforms/xenon/Kconfig
 @@ -0,0 +1,17 @@
@@ -688,7 +688,7 @@ index 000000000000..cc67e77c2329
 +		Xenon platform.
 diff --git a/arch/powerpc/platforms/xenon/Makefile b/arch/powerpc/platforms/xenon/Makefile
 new file mode 100644
-index 000000000000..a67d575f856e
+index 0000000000000..a67d575f856ee
 --- /dev/null
 +++ b/arch/powerpc/platforms/xenon/Makefile
 @@ -0,0 +1,4 @@
@@ -699,7 +699,7 @@ index 000000000000..a67d575f856e
 \ No newline at end of file
 diff --git a/arch/powerpc/platforms/xenon/hardware.c b/arch/powerpc/platforms/xenon/hardware.c
 new file mode 100644
-index 000000000000..a46595ce96b4
+index 0000000000000..a46595ce96b41
 --- /dev/null
 +++ b/arch/powerpc/platforms/xenon/hardware.c
 @@ -0,0 +1,36 @@
@@ -741,7 +741,7 @@ index 000000000000..a46595ce96b4
 +module_init(xenon_hwmon_init);
 diff --git a/arch/powerpc/platforms/xenon/interrupt.c b/arch/powerpc/platforms/xenon/interrupt.c
 new file mode 100644
-index 000000000000..29a13238f8af
+index 0000000000000..29a13238f8afd
 --- /dev/null
 +++ b/arch/powerpc/platforms/xenon/interrupt.c
 @@ -0,0 +1,376 @@
@@ -1123,7 +1123,7 @@ index 000000000000..29a13238f8af
 +#endif
 diff --git a/arch/powerpc/platforms/xenon/interrupt.h b/arch/powerpc/platforms/xenon/interrupt.h
 new file mode 100644
-index 000000000000..9eed5dafe057
+index 0000000000000..9eed5dafe057b
 --- /dev/null
 +++ b/arch/powerpc/platforms/xenon/interrupt.h
 @@ -0,0 +1,9 @@
@@ -1138,7 +1138,7 @@ index 000000000000..9eed5dafe057
 +#endif /* ASM_XENON_PIC_H */
 diff --git a/arch/powerpc/platforms/xenon/pci.c b/arch/powerpc/platforms/xenon/pci.c
 new file mode 100644
-index 000000000000..46f6f43da698
+index 0000000000000..46f6f43da6982
 --- /dev/null
 +++ b/arch/powerpc/platforms/xenon/pci.c
 @@ -0,0 +1,145 @@
@@ -1289,7 +1289,7 @@ index 000000000000..46f6f43da698
 +}
 diff --git a/arch/powerpc/platforms/xenon/pci.h b/arch/powerpc/platforms/xenon/pci.h
 new file mode 100644
-index 000000000000..8161bce3ab29
+index 0000000000000..8161bce3ab29e
 --- /dev/null
 +++ b/arch/powerpc/platforms/xenon/pci.h
 @@ -0,0 +1,7 @@
@@ -1302,7 +1302,7 @@ index 000000000000..8161bce3ab29
 +#endif
 diff --git a/arch/powerpc/platforms/xenon/setup.c b/arch/powerpc/platforms/xenon/setup.c
 new file mode 100644
-index 000000000000..750f8b6bffd4
+index 0000000000000..750f8b6bffd49
 --- /dev/null
 +++ b/arch/powerpc/platforms/xenon/setup.c
 @@ -0,0 +1,160 @@
@@ -1468,7 +1468,7 @@ index 000000000000..750f8b6bffd4
 +};
 diff --git a/arch/powerpc/platforms/xenon/smp.c b/arch/powerpc/platforms/xenon/smp.c
 new file mode 100644
-index 000000000000..280c856c02da
+index 0000000000000..280c856c02da4
 --- /dev/null
 +++ b/arch/powerpc/platforms/xenon/smp.c
 @@ -0,0 +1,82 @@
@@ -1556,7 +1556,7 @@ index 000000000000..280c856c02da
 +}
 diff --git a/arch/powerpc/platforms/xenon/smp.h b/arch/powerpc/platforms/xenon/smp.h
 new file mode 100644
-index 000000000000..fc2f7b27bc67
+index 0000000000000..fc2f7b27bc670
 --- /dev/null
 +++ b/arch/powerpc/platforms/xenon/smp.h
 @@ -0,0 +1,8 @@
@@ -1570,7 +1570,7 @@ index 000000000000..fc2f7b27bc67
 +#endif
 diff --git a/arch/powerpc/platforms/xenon/time.c b/arch/powerpc/platforms/xenon/time.c
 new file mode 100644
-index 000000000000..247079ec3c8d
+index 0000000000000..247079ec3c8db
 --- /dev/null
 +++ b/arch/powerpc/platforms/xenon/time.c
 @@ -0,0 +1,36 @@
@@ -1613,7 +1613,7 @@ index 000000000000..247079ec3c8d
 \ No newline at end of file
 diff --git a/arch/powerpc/platforms/xenon/udbg.h b/arch/powerpc/platforms/xenon/udbg.h
 new file mode 100644
-index 000000000000..2c21f14f711d
+index 0000000000000..2c21f14f711df
 --- /dev/null
 +++ b/arch/powerpc/platforms/xenon/udbg.h
 @@ -0,0 +1,23 @@
@@ -1642,7 +1642,7 @@ index 000000000000..2c21f14f711d
 +#endif /* __XENON_UDBG_H */
 diff --git a/arch/powerpc/platforms/xenon/xe_udbg.c b/arch/powerpc/platforms/xenon/xe_udbg.c
 new file mode 100644
-index 000000000000..e1a12b3e0b79
+index 0000000000000..e1a12b3e0b797
 --- /dev/null
 +++ b/arch/powerpc/platforms/xenon/xe_udbg.c
 @@ -0,0 +1,164 @@
@@ -1811,7 +1811,7 @@ index 000000000000..e1a12b3e0b79
 +}
 +#endif
 diff --git a/drivers/Makefile b/drivers/Makefile
-index 0841ea851847..cd5103ef1b94 100644
+index 0841ea851847e..cd5103ef1b941 100644
 --- a/drivers/Makefile
 +++ b/drivers/Makefile
 @@ -141,6 +141,7 @@ obj-y				+= clocksource/
@@ -1823,7 +1823,7 @@ index 0841ea851847..cd5103ef1b94 100644
  obj-$(CONFIG_SSB)		+= ssb/
  obj-$(CONFIG_BCMA)		+= bcma/
 diff --git a/drivers/ata/Kconfig b/drivers/ata/Kconfig
-index 28ca856ecc75..a5d92505cb59 100644
+index 28ca856ecc754..a5d92505cb590 100644
 --- a/drivers/ata/Kconfig
 +++ b/drivers/ata/Kconfig
 @@ -540,6 +540,14 @@ config SATA_SVW
@@ -1842,7 +1842,7 @@ index 28ca856ecc75..a5d92505cb59 100644
  	tristate "ULi Electronics SATA support"
  	depends on PCI
 diff --git a/drivers/ata/Makefile b/drivers/ata/Makefile
-index b96025abd45e..9fe294bf499f 100644
+index b96025abd45e3..9fe294bf499f8 100644
 --- a/drivers/ata/Makefile
 +++ b/drivers/ata/Makefile
 @@ -15,6 +15,7 @@ obj-$(CONFIG_SATA_INIC162X)	+= sata_inic162x.o
@@ -1855,7 +1855,7 @@ index b96025abd45e..9fe294bf499f 100644
  obj-$(CONFIG_AHCI_DA850)	+= ahci_da850.o libahci.o libahci_platform.o
 diff --git a/drivers/ata/sata_xenon.c b/drivers/ata/sata_xenon.c
 new file mode 100644
-index 000000000000..79f9a905067d
+index 0000000000000..79f9a905067df
 --- /dev/null
 +++ b/drivers/ata/sata_xenon.c
 @@ -0,0 +1,219 @@
@@ -2079,7 +2079,7 @@ index 000000000000..79f9a905067d
 +MODULE_DEVICE_TABLE(pci, xenon_pci_tbl);
 +MODULE_VERSION(DRV_VERSION);
 diff --git a/drivers/char/Kconfig b/drivers/char/Kconfig
-index 9865227af167..1ee6d6eaeefb 100644
+index 9865227af167d..1ee6d6eaeefbd 100644
 --- a/drivers/char/Kconfig
 +++ b/drivers/char/Kconfig
 @@ -7,6 +7,32 @@ menu "Character devices"
@@ -2116,7 +2116,7 @@ index 9865227af167..1ee6d6eaeefb 100644
  	tristate "TTY driver to output user messages via printk"
  	depends on EXPERT && TTY
 diff --git a/drivers/char/Makefile b/drivers/char/Makefile
-index a46d7bf7c4c8..c9fbce58203f 100644
+index a46d7bf7c4c82..c9fbce58203f5 100644
 --- a/drivers/char/Makefile
 +++ b/drivers/char/Makefile
 @@ -11,6 +11,10 @@ obj-$(CONFIG_ATARI_DSP56K)	+= dsp56k.o
@@ -2132,7 +2132,7 @@ index a46d7bf7c4c8..c9fbce58203f 100644
  
 diff --git a/drivers/char/xenon_ana.c b/drivers/char/xenon_ana.c
 new file mode 100644
-index 000000000000..5a6ded0400dc
+index 0000000000000..5a6ded0400dc5
 --- /dev/null
 +++ b/drivers/char/xenon_ana.c
 @@ -0,0 +1,197 @@
@@ -2335,7 +2335,7 @@ index 000000000000..5a6ded0400dc
 +MODULE_VERSION(DRV_VERSION);
 diff --git a/drivers/char/xenon_probe.c b/drivers/char/xenon_probe.c
 new file mode 100644
-index 000000000000..f91587c62fc2
+index 0000000000000..f91587c62fc26
 --- /dev/null
 +++ b/drivers/char/xenon_probe.c
 @@ -0,0 +1,228 @@
@@ -2569,7 +2569,7 @@ index 000000000000..f91587c62fc2
 +MODULE_VERSION(DRV_VERSION);
 diff --git a/drivers/char/xenon_smc.c b/drivers/char/xenon_smc.c
 new file mode 100644
-index 000000000000..e16c01e8bf9e
+index 0000000000000..e16c01e8bf9e1
 --- /dev/null
 +++ b/drivers/char/xenon_smc.c
 @@ -0,0 +1,120 @@
@@ -2695,7 +2695,7 @@ index 000000000000..e16c01e8bf9e
 +MODULE_VERSION(DRV_VERSION);
 diff --git a/drivers/char/xenos_rb.c b/drivers/char/xenos_rb.c
 new file mode 100644
-index 000000000000..07fd86940aa2
+index 0000000000000..07fd86940aa28
 --- /dev/null
 +++ b/drivers/char/xenos_rb.c
 @@ -0,0 +1,937 @@
@@ -3638,7 +3638,7 @@ index 000000000000..07fd86940aa2
 +MODULE_VERSION(DRV_VERSION);
 \ No newline at end of file
 diff --git a/drivers/gpu/drm/tiny/Kconfig b/drivers/gpu/drm/tiny/Kconfig
-index f0e72d4b6a47..246a25c62923 100644
+index f0e72d4b6a470..246a25c629236 100644
 --- a/drivers/gpu/drm/tiny/Kconfig
 +++ b/drivers/gpu/drm/tiny/Kconfig
 @@ -98,6 +98,18 @@ config DRM_PIXPAPER
@@ -3661,7 +3661,7 @@ index f0e72d4b6a47..246a25c62923 100644
  	tristate "DRM support for HX8357D display panels"
  	depends on DRM && SPI
 diff --git a/drivers/gpu/drm/tiny/Makefile b/drivers/gpu/drm/tiny/Makefile
-index 48d30bf6152f..1f02875c5c2a 100644
+index 48d30bf6152f9..1f02875c5c2aa 100644
 --- a/drivers/gpu/drm/tiny/Makefile
 +++ b/drivers/gpu/drm/tiny/Makefile
 @@ -7,6 +7,7 @@ obj-$(CONFIG_DRM_CIRRUS_QEMU)		+= cirrus-qemu.o
@@ -3674,7 +3674,7 @@ index 48d30bf6152f..1f02875c5c2a 100644
  obj-$(CONFIG_TINYDRM_ILI9225)		+= ili9225.o
 diff --git a/drivers/gpu/drm/tiny/xenos.c b/drivers/gpu/drm/tiny/xenos.c
 new file mode 100644
-index 000000000000..9b65d7d8fa60
+index 0000000000000..9b65d7d8fa60e
 --- /dev/null
 +++ b/drivers/gpu/drm/tiny/xenos.c
 @@ -0,0 +1,365 @@
@@ -4045,7 +4045,7 @@ index 000000000000..9b65d7d8fa60
 +MODULE_LICENSE("GPL");
 diff --git a/drivers/gpu/drm/tiny/xenos.h b/drivers/gpu/drm/tiny/xenos.h
 new file mode 100644
-index 000000000000..1afa1898ad5c
+index 0000000000000..1afa1898ad5c4
 --- /dev/null
 +++ b/drivers/gpu/drm/tiny/xenos.h
 @@ -0,0 +1,69 @@
@@ -4119,7 +4119,7 @@ index 000000000000..1afa1898ad5c
 +
 +#endif
 diff --git a/drivers/hwmon/Kconfig b/drivers/hwmon/Kconfig
-index 2bfbcc033d59..be47c8a51d21 100644
+index 2bfbcc033d599..be47c8a51d210 100644
 --- a/drivers/hwmon/Kconfig
 +++ b/drivers/hwmon/Kconfig
 @@ -2733,6 +2733,13 @@ config SENSORS_INTEL_M10_BMC_HWMON
@@ -4137,7 +4137,7 @@ index 2bfbcc033d59..be47c8a51d21 100644
  
  comment "ACPI drivers"
 diff --git a/drivers/hwmon/Makefile b/drivers/hwmon/Makefile
-index 63effc0ab8d1..5f6fde8a428e 100644
+index 63effc0ab8d11..5f6fde8a428e2 100644
 --- a/drivers/hwmon/Makefile
 +++ b/drivers/hwmon/Makefile
 @@ -248,6 +248,7 @@ obj-$(CONFIG_SENSORS_W83L785TS)	+= w83l785ts.o
@@ -4150,7 +4150,7 @@ index 63effc0ab8d1..5f6fde8a428e 100644
  
 diff --git a/drivers/hwmon/xenon-hwmon.c b/drivers/hwmon/xenon-hwmon.c
 new file mode 100644
-index 000000000000..0e910aa7e376
+index 0000000000000..0e910aa7e376d
 --- /dev/null
 +++ b/drivers/hwmon/xenon-hwmon.c
 @@ -0,0 +1,231 @@
@@ -4386,7 +4386,7 @@ index 000000000000..0e910aa7e376
 +MODULE_LICENSE("GPL");
 +MODULE_VERSION(DRV_VERSION);
 diff --git a/drivers/leds/Kconfig b/drivers/leds/Kconfig
-index f4a0a3c8c870..6530a2cb88da 100644
+index f4a0a3c8c8705..6530a2cb88da0 100644
 --- a/drivers/leds/Kconfig
 +++ b/drivers/leds/Kconfig
 @@ -1028,6 +1028,13 @@ config LEDS_ACER_A500
@@ -4404,7 +4404,7 @@ index f4a0a3c8c870..6530a2cb88da 100644
  
  comment "Flash and Torch LED drivers"
 diff --git a/drivers/leds/Makefile b/drivers/leds/Makefile
-index 7db3768912ca..94e64feecdc1 100644
+index 7db3768912ca5..94e64feecdc17 100644
 --- a/drivers/leds/Makefile
 +++ b/drivers/leds/Makefile
 @@ -99,6 +99,7 @@ obj-$(CONFIG_LEDS_UPBOARD)		+= leds-upboard.o
@@ -4417,7 +4417,7 @@ index 7db3768912ca..94e64feecdc1 100644
  obj-$(CONFIG_LEDS_EXPRESSWIRE)		+= leds-expresswire.o
 diff --git a/drivers/leds/leds-xenon.c b/drivers/leds/leds-xenon.c
 new file mode 100644
-index 000000000000..528e2c330f06
+index 0000000000000..528e2c330f067
 --- /dev/null
 +++ b/drivers/leds/leds-xenon.c
 @@ -0,0 +1,170 @@
@@ -4592,7 +4592,7 @@ index 000000000000..528e2c330f06
 +MODULE_AUTHOR("Techflash <officialTechflashYT@gmail.com>");
 +MODULE_SOFTDEP("pre: xenon_smc_core");
 diff --git a/drivers/net/ethernet/sis/sis190.c b/drivers/net/ethernet/sis/sis190.c
-index ed5276d492b9..927c44fb3de6 100644
+index ed5276d492b97..04b27be013d47 100644
 --- a/drivers/net/ethernet/sis/sis190.c
 +++ b/drivers/net/ethernet/sis/sis190.c
 @@ -266,6 +266,7 @@ struct sis190_private {
@@ -4603,7 +4603,15 @@ index ed5276d492b9..927c44fb3de6 100644
  	spinlock_t lock;
  	u32 rx_buf_sz;
  	u32 cur_rx;
-@@ -319,6 +320,7 @@ static struct mii_chip_info {
+@@ -279,6 +280,7 @@ struct sis190_private {
+ 	struct sk_buff *Rx_skbuff[NUM_RX_DESC];
+ 	struct sk_buff *Tx_skbuff[NUM_TX_DESC];
+ 	struct work_struct phy_task;
++	struct delayed_work rx_refill;
+ 	struct timer_list timer;
+ 	u32 msg_enable;
+ 	struct mii_if_info mii_if;
+@@ -319,6 +321,7 @@ static struct mii_chip_info {
  	{ "Broadcom PHY AC131",   { 0x0143, 0xbc70 }, LAN, 0 },
  	{ "Agere PHY ET1101B",    { 0x0282, 0xf010 }, LAN, 0 },
  	{ "Marvell PHY 88E1111",  { 0x0141, 0x0cc0 }, LAN, F_PHY_88E1111 },
@@ -4611,7 +4619,7 @@ index ed5276d492b9..927c44fb3de6 100644
  	{ "Realtek PHY RTL8201",  { 0x0000, 0x8200 }, LAN, 0 },
  	{ NULL, }
  };
-@@ -328,11 +330,13 @@ static const struct {
+@@ -328,11 +331,13 @@ static const struct {
  } sis_chip_info[] = {
  	{ "SiS 190 PCI Fast Ethernet adapter" },
  	{ "SiS 191 PCI Gigabit Ethernet adapter" },
@@ -4625,7 +4633,68 @@ index ed5276d492b9..927c44fb3de6 100644
  	{ },
  };
  
-@@ -971,7 +975,14 @@ static void sis190_phy_task(struct work_struct *work)
+@@ -514,7 +519,7 @@ static u32 sis190_rx_fill(struct sis190_private *tp, struct net_device *dev,
+ {
+ 	u32 cur;
+ 
+-	for (cur = start; cur < end; cur++) {
++	for (cur = start; cur != end; cur++) {
+ 		unsigned int i = cur % NUM_RX_DESC;
+ 
+ 		if (tp->Rx_skbuff[i])
+@@ -738,6 +743,7 @@ static irqreturn_t sis190_irq(int irq, void *__dev)
+ 	struct sis190_private *tp = netdev_priv(dev);
+ 	void __iomem *ioaddr = tp->mmio_addr;
+ 	unsigned int handled = 0;
++	bool holes;
+ 	u32 status;
+ 
+ 	status = SIS_R32(IntrStatus);
+@@ -747,9 +753,12 @@ static irqreturn_t sis190_irq(int irq, void *__dev)
+ 
+ 	handled = 1;
+ 
++	/* The Rx ring state is shared with the Rx recovery work item */
++	spin_lock(&tp->lock);
++
+ 	if (unlikely(!netif_running(dev))) {
+ 		sis190_asic_down(ioaddr);
+-		goto out;
++		goto out_unlock;
+ 	}
+ 
+ 	SIS_W32(IntrStatus, status);
+@@ -762,11 +771,28 @@ static irqreturn_t sis190_irq(int irq, void *__dev)
+ 		schedule_work(&tp->phy_task);
+ 	}
+ 
+-	if (status & RxQInt)
++	/* Note any gap from an earlier failed refill before we try to close it */
++	holes = tp->dirty_rx != tp->cur_rx;
++
++	/* Also drain on empty: frames may be pending without an RxQInt */
++	if (status & (RxQInt | RxQEmpty))
+ 		sis190_rx_interrupt(dev, tp, ioaddr);
+ 
+ 	if (status & TxQ0Int)
+ 		sis190_tx_interrupt(dev, tp, ioaddr);
++
++	/*
++	 * RxQEmpty with a gap in the ring: the chip ran into an unfilled
++	 * descriptor and stopped.  Everything it received has been drained
++	 * above, so rebuild and restart it from process context.
++	 */
++	if ((status & RxQEmpty) && (holes || tp->dirty_rx != tp->cur_rx)) {
++		if (net_ratelimit())
++			netdev_info(dev, "Rx ring ran dry, restarting\n");
++		schedule_delayed_work(&tp->rx_refill, 1);
++	}
++out_unlock:
++	spin_unlock(&tp->lock);
+ out:
+ 	return IRQ_RETVAL(handled);
+ }
+@@ -971,7 +997,14 @@ static void sis190_phy_task(struct work_struct *work)
  		netif_info(tp, link, dev, "mii lpa=%04x adv=%04x exp=%04x\n",
  			   val, adv, autoexp);
  
@@ -4641,7 +4710,69 @@ index ed5276d492b9..927c44fb3de6 100644
  			/* check for gigabit speed */
  			gigadv = mdio_read(ioaddr, phy_id, MII_CTRL1000);
  			gigrec = mdio_read(ioaddr, phy_id, MII_STAT1000);
-@@ -1717,6 +1728,16 @@ static int sis190_get_mac_addr(struct pci_dev *pdev, struct net_device *dev)
+@@ -1127,6 +1160,52 @@ static void sis190_tx_clear(struct sis190_private *tp)
+ 	tp->cur_tx = tp->dirty_tx = 0;
+ }
+ 
++/*
++ * Rx recovery, run when the chip reports RxQEmpty with a gap in the ring,
++ * i.e. it ran into a descriptor we hadn't refilled (buffer allocation failed
++ * in atomic context) and stopped, which would otherwise be permanent since no
++ * further Rx interrupts arrive to trigger a refill.  The Rx ring may come up
++ * only partially filled; the chip then halts at the first unfilled slot and we
++ * are back here.
++ */
++static void sis190_rx_refill_task(struct work_struct *work)
++{
++	struct sis190_private *tp =
++		container_of(work, struct sis190_private, rx_refill.work);
++	struct net_device *dev = tp->dev;
++	void __iomem *ioaddr = tp->mmio_addr;
++	unsigned long flags;
++	u32 filled;
++
++	if (!netif_running(dev))
++		return;
++
++	netif_tx_disable(dev);
++
++	spin_lock_irqsave(&tp->lock, flags);
++
++	sis190_soft_reset(ioaddr);	/* also masks and acks interrupts */
++
++	sis190_tx_clear(tp);
++	sis190_rx_clear(tp);
++	tp->dirty_rx = tp->cur_rx = 0;
++
++	filled = sis190_rx_fill(tp, dev, 0, NUM_RX_DESC);
++	if (filled) {
++		/* Only 'filled' slots are readable, the rest refill later */
++		tp->dirty_rx = filled - NUM_RX_DESC;
++		sis190_mark_as_last_descriptor(tp->RxDescRing +
++					       NUM_RX_DESC - 1);
++	}
++
++	spin_unlock_irqrestore(&tp->lock, flags);
++
++	if (filled)
++		sis190_hw_start(dev);
++	else	/* no memory at all, stay quiet and retry shortly */
++		schedule_delayed_work(&tp->rx_refill, HZ / 20);
++}
++
+ static void sis190_down(struct net_device *dev)
+ {
+ 	struct sis190_private *tp = netdev_priv(dev);
+@@ -1153,6 +1232,8 @@ static void sis190_down(struct net_device *dev)
+ 
+ 	} while (SIS_R32(IntrMask));
+ 
++	cancel_delayed_work_sync(&tp->rx_refill);
++
+ 	sis190_tx_clear(tp);
+ 	sis190_rx_clear(tp);
+ }
+@@ -1717,6 +1798,16 @@ static int sis190_get_mac_addr(struct pci_dev *pdev, struct net_device *dev)
  
  		if (reg & 0x00000001)
  			rc = sis190_get_mac_addr_from_apc(pdev, dev);
@@ -4658,7 +4789,7 @@ index ed5276d492b9..927c44fb3de6 100644
  	}
  	return rc;
  }
-@@ -1880,6 +1901,7 @@ static int sis190_init_one(struct pci_dev *pdev,
+@@ -1880,6 +1971,7 @@ static int sis190_init_one(struct pci_dev *pdev,
  	pci_set_drvdata(pdev, dev);
  
  	tp = netdev_priv(dev);
@@ -4666,8 +4797,16 @@ index ed5276d492b9..927c44fb3de6 100644
  	ioaddr = tp->mmio_addr;
  
  	rc = sis190_get_mac_addr(pdev, dev);
+@@ -1889,6 +1981,7 @@ static int sis190_init_one(struct pci_dev *pdev,
+ 	sis190_init_rxfilter(dev);
+ 
+ 	INIT_WORK(&tp->phy_task, sis190_phy_task);
++	INIT_DELAYED_WORK(&tp->rx_refill, sis190_rx_refill_task);
+ 
+ 	dev->netdev_ops = &sis190_netdev_ops;
+ 
 diff --git a/drivers/rtc/Kconfig b/drivers/rtc/Kconfig
-index 01def8231873..5a20e86aef74 100644
+index 01def82318731..5a20e86aef74e 100644
 --- a/drivers/rtc/Kconfig
 +++ b/drivers/rtc/Kconfig
 @@ -1752,6 +1752,16 @@ config RTC_DRV_PS3
@@ -4688,7 +4827,7 @@ index 01def8231873..5a20e86aef74 100644
  	tristate "Freescale STMP3xxx/i.MX23/i.MX28 RTC"
  	depends on ARCH_MXS || COMPILE_TEST
 diff --git a/drivers/rtc/Makefile b/drivers/rtc/Makefile
-index 0347645b021f..7ba6c674de46 100644
+index 0347645b021f8..7ba6c674de46b 100644
 --- a/drivers/rtc/Makefile
 +++ b/drivers/rtc/Makefile
 @@ -197,5 +197,6 @@ obj-$(CONFIG_RTC_DRV_WILCO_EC)	+= rtc-wilco-ec.o
@@ -4700,7 +4839,7 @@ index 0347645b021f..7ba6c674de46 100644
  obj-$(CONFIG_RTC_DRV_ZYNQMP)	+= rtc-zynqmp.o
 diff --git a/drivers/rtc/rtc-xenon.c b/drivers/rtc/rtc-xenon.c
 new file mode 100644
-index 000000000000..ddeff030d539
+index 0000000000000..ddeff030d5394
 --- /dev/null
 +++ b/drivers/rtc/rtc-xenon.c
 @@ -0,0 +1,111 @@
@@ -4816,7 +4955,7 @@ index 000000000000..ddeff030d539
 +MODULE_VERSION(DRV_VERSION);
 +MODULE_ALIAS("platform:rtc-xenon");
 diff --git a/drivers/scsi/scsi_scan.c b/drivers/scsi/scsi_scan.c
-index e27da038603a..8d8ceadf7690 100644
+index e27da038603a2..8d8ceadf76901 100644
 --- a/drivers/scsi/scsi_scan.c
 +++ b/drivers/scsi/scsi_scan.c
 @@ -703,6 +703,7 @@ static int scsi_probe_lun(struct scsi_device *sdev, unsigned char *inq_result,
@@ -4828,7 +4967,7 @@ index e27da038603a..8d8ceadf7690 100644
  		memset(inq_result, 0, try_inquiry_len);
  
 diff --git a/drivers/tty/serial/Kconfig b/drivers/tty/serial/Kconfig
-index cf7dba473b20..3ec457a2b556 100644
+index cf7dba473b203..3ec457a2b5566 100644
 --- a/drivers/tty/serial/Kconfig
 +++ b/drivers/tty/serial/Kconfig
 @@ -1511,6 +1511,39 @@ config SERIAL_MILBEAUT_USIO_CONSOLE
@@ -4872,7 +5011,7 @@ index cf7dba473b20..3ec457a2b556 100644
  	tristate "LiteUART serial port support"
  	depends on HAS_IOMEM
 diff --git a/drivers/tty/serial/Makefile b/drivers/tty/serial/Makefile
-index bba7b21a4a1d..07e8137a5dd7 100644
+index bba7b21a4a1d3..07e8137a5dd75 100644
 --- a/drivers/tty/serial/Makefile
 +++ b/drivers/tty/serial/Makefile
 @@ -62,6 +62,7 @@ obj-$(CONFIG_SERIAL_MXS_AUART)		+= mxs-auart.o
@@ -4885,7 +5024,7 @@ index bba7b21a4a1d..07e8137a5dd7 100644
  obj-$(CONFIG_SERIAL_PMACZILOG)		+= pmac_zilog.o
 diff --git a/drivers/tty/serial/xenon_uart.c b/drivers/tty/serial/xenon_uart.c
 new file mode 100644
-index 000000000000..ac1e476ae692
+index 0000000000000..ac1e476ae692a
 --- /dev/null
 +++ b/drivers/tty/serial/xenon_uart.c
 @@ -0,0 +1,496 @@
@@ -5387,7 +5526,7 @@ index 000000000000..ac1e476ae692
 +// MODULE_ALIAS("platform:xenon-uart");
 diff --git a/drivers/xenon/Makefile b/drivers/xenon/Makefile
 new file mode 100644
-index 000000000000..2535651cade9
+index 0000000000000..2535651cade9c
 --- /dev/null
 +++ b/drivers/xenon/Makefile
 @@ -0,0 +1,2 @@
@@ -5395,7 +5534,7 @@ index 000000000000..2535651cade9
 +obj-$(CONFIG_PPC_XENON) += xenon_nand.o
 diff --git a/drivers/xenon/smc-core.c b/drivers/xenon/smc-core.c
 new file mode 100644
-index 000000000000..432b468f1c9a
+index 0000000000000..432b468f1c9a6
 --- /dev/null
 +++ b/drivers/xenon/smc-core.c
 @@ -0,0 +1,318 @@
@@ -5719,7 +5858,7 @@ index 000000000000..432b468f1c9a
 +MODULE_DEVICE_TABLE(pci, xenon_smc_pci_tbl);
 diff --git a/drivers/xenon/xenon_nand.c b/drivers/xenon/xenon_nand.c
 new file mode 100644
-index 000000000000..152e830686f9
+index 0000000000000..152e830686f9e
 --- /dev/null
 +++ b/drivers/xenon/xenon_nand.c
 @@ -0,0 +1,69 @@
@@ -5793,7 +5932,7 @@ index 000000000000..152e830686f9
 +MODULE_VERSION(DRV_VERSION);
 +MODULE_DEVICE_TABLE(pci, xenon_nand_pci_tbl);
 diff --git a/include/uapi/linux/serial_core.h b/include/uapi/linux/serial_core.h
-index 9c007a106330..ec6fc617d5ca 100644
+index 9c007a106330b..ec6fc617d5ca3 100644
 --- a/include/uapi/linux/serial_core.h
 +++ b/include/uapi/linux/serial_core.h
 @@ -165,6 +165,9 @@
@@ -5808,7 +5947,7 @@ index 9c007a106330..ec6fc617d5ca 100644
  
 diff --git a/include/xenon/smc-core.h b/include/xenon/smc-core.h
 new file mode 100644
-index 000000000000..32339ba1e9e8
+index 0000000000000..32339ba1e9e83
 --- /dev/null
 +++ b/include/xenon/smc-core.h
 @@ -0,0 +1,14 @@
@@ -5827,7 +5966,7 @@ index 000000000000..32339ba1e9e8
 +#endif
 +
 diff --git a/lib/Kconfig.debug b/lib/Kconfig.debug
-index 12786379bf1d..28cc6cb41e78 100644
+index 12786379bf1d7..28cc6cb41e786 100644
 --- a/lib/Kconfig.debug
 +++ b/lib/Kconfig.debug
 @@ -101,7 +101,7 @@ config MESSAGE_LOGLEVEL_DEFAULT
@@ -5840,7 +5979,7 @@ index 12786379bf1d..28cc6cb41e78 100644
  	  This build option allows you to read kernel boot messages
  	  by inserting a short delay after each one.  The delay is
 diff --git a/sound/pci/Kconfig b/sound/pci/Kconfig
-index e0996a9d90b0..80ab23cb5508 100644
+index e0996a9d90b03..80ab23cb5508c 100644
 --- a/sound/pci/Kconfig
 +++ b/sound/pci/Kconfig
 @@ -932,4 +932,13 @@ config SND_YMFPCI
@@ -5858,7 +5997,7 @@ index e0996a9d90b0..80ab23cb5508 100644
 +
  endif	# SND_PCI
 diff --git a/sound/pci/Makefile b/sound/pci/Makefile
-index 9d5e8e12ae73..78fba9b744b6 100644
+index 9d5e8e12ae738..78fba9b744b6c 100644
 --- a/sound/pci/Makefile
 +++ b/sound/pci/Makefile
 @@ -54,6 +54,7 @@ obj-$(CONFIG_SND_SIS7019) += snd-sis7019.o
@@ -5871,7 +6010,7 @@ index 9d5e8e12ae73..78fba9b744b6 100644
  	ac97/ \
 diff --git a/sound/pci/snd-xenon.c b/sound/pci/snd-xenon.c
 new file mode 100644
-index 000000000000..e446a9d2168f
+index 0000000000000..e446a9d2168ff
 --- /dev/null
 +++ b/sound/pci/snd-xenon.c
 @@ -0,0 +1,687 @@
